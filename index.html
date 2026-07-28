@@ -39,25 +39,22 @@
 
 <!-- Nav -->
 <header class="nav">
-  <a href="#" class="nav-logo brand-lockup"><img src="assets/logos/logo-pbb-icon.svg" alt=""><span>Pay by Bank <em>Credit</em></span></a>
-  <nav class="nav-links">
-    <a href="#" class="active">For shoppers</a>
-    <a href="#">For merchants</a>
-  </nav>
-  <div class="nav-actions">
-    <button class="btn btn-dark">Log in</button>
-    <button class="lang-switch"><img src="assets/logos/flag-nl.svg" alt="NL"> NDL</button>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo brand-lockup"><img src="assets/logos/logo-pbb-icon.svg" alt=""><span>Pay by Bank <em>Credit</em></span></a>
+    <nav class="nav-links">
+      <a href="#" class="active">For shoppers</a>
+      <a href="#">For merchants</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-dark">Log in</button>
+      <button class="lang-switch"><img src="assets/logos/flag-nl.svg" alt="NL"> NDL</button>
+    </div>
   </div>
 </header>
 
 <main>
 
-  <!-- Hero thread: wraps story + dreaming so the bed card can stay sticky/scroll-driven
-       across all three stops (panel 1, panel 2, dreaming panel) and only unstick once
-       it reaches its resting spot next to the installment schedule. -->
-  <div class="hero-thread" id="heroThread">
-
-    <section class="story" id="story">
+  <section class="story" id="story">
       <!-- Row 1: text left, visual right (hero) -->
       <div class="story-row">
         <div class="story-text-col">
@@ -69,30 +66,22 @@
         </div>
         <div class="panel-visual panel1-visual">
           <div class="panel-stage">
-            <div class="rug rug-purple" id="rug1"></div>
+            <div class="rug rug-lavender" id="rug1"></div>
             <img class="hero-el hero-phone-illu" id="phoneIllu" src="assets/illustrations/phone-illu.svg" alt="">
+            <img class="hero-el hero-bed-card" id="bedCard1" src="assets/illustrations/bed-card.png" alt="King-size bed, €660.00">
             <img class="hero-el hero-pbb-button" id="pbbButton" src="assets/illustrations/pbb-button.svg" alt="">
           </div>
         </div>
-      </div>
-
-      <!-- Bed card: the one element that's sticky + scroll-driven, threading through
-           panel 1 -> panel 2 -> the dreaming panel, where it finally settles and scrolls
-           normally with the rest of the page. Placed here (not at the end of the thread)
-           so its mobile fallback (position:static) lands right after panel 1, not way
-           down after the whole dreaming section — its desktop behavior (absolute,
-           positioned relative to .hero-thread) is unaffected by DOM position. -->
-      <div class="bed-card-wrap">
-        <img class="bed-card" id="bedCard" src="assets/illustrations/bed-card.png" alt="King-size bed, €660.00">
       </div>
 
       <!-- Row 2: visual left, text right (mockup swaps sides here) -->
       <div class="story-row story-row-reversed" id="panel2-anchor">
         <div class="panel-visual panel2-visual">
           <div class="panel-stage">
-            <div class="rug rug-purple" id="rug2"></div>
-            <img class="hero-el hero-hand" id="handDoodle" src="assets/illustrations/hand-doodle.svg" alt="">
+            <div class="rug rug-lavender" id="rug2"></div>
             <img class="hero-el hero-ui" id="uiIllu" src="assets/illustrations/ui-illu.svg" alt="">
+            <img class="hero-el hero-bed-card-2" id="bedCard2" src="assets/illustrations/bed-card.png" alt="">
+            <img class="hero-el hero-hand" id="handDoodle" src="assets/illustrations/hand-doodle.svg" alt="">
           </div>
         </div>
         <div class="story-text-col">
@@ -102,17 +91,19 @@
           </div>
         </div>
       </div>
-    </section>
+  </section>
 
-    <!-- Don't just keep dreaming -->
-    <section class="dreaming" id="dreaming">
+  <!-- Don't just keep dreaming -->
+  <section class="dreaming" id="dreaming">
       <div class="dreaming-inner">
         <h2>Don't just keep dreaming</h2>
         <p class="dreaming-sub">Choose Pay by Bank - Credit and spread your payment without extra interest</p>
         <p class="dreaming-fine">All you have to do now is make your bed!</p>
 
         <div class="dreaming-panel">
-          <div class="dreaming-bed-space" aria-hidden="true"></div>
+          <div class="dreaming-bed-space">
+            <img class="dreaming-bed" src="assets/illustrations/bed-card.png" alt="King-size bed, €660.00" data-reveal>
+          </div>
           <ul class="installment-schedule" data-reveal>
             <li class="schedule-row is-done">
               <span class="schedule-check"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3 3 7-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -132,8 +123,7 @@
           </ul>
         </div>
       </div>
-    </section>
-  </div>
+  </section>
 
   <!-- Trustpilot banner -->
   <section class="trustpilot" data-reveal>
@@ -141,8 +131,8 @@
     <div class="trustpilot-copy">
       <div class="trustpilot-rating">&#9733;&#9733;&#9733;&#9733;&#9733; Trustpilot</div>
       <h3>Our users love it!</h3>
+      <button class="btn btn-outline">Read the reviews</button>
     </div>
-    <button class="btn btn-outline">Read the reviews</button>
   </section>
 
   <!-- Featured stores -->
@@ -215,8 +205,6 @@
   <p>&copy; 2026 Pay by Bank - Credit, part of TrueLayer. Test build &mdash; placeholder content.</p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
