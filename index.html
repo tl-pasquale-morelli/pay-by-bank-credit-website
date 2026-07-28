@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pay by Bank - Credit | Pay in 3 installments</title>
+<link rel="icon" href="assets/logos/logo-pbb-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Announcement bar -->
+<div class="announce-bar" id="announceBar">
+  <img src="assets/logos/logo-in3.svg" alt="in3" class="announce-logo">
+  <span>is now <strong>Pay by Bank - Credit</strong></span>
+  <button class="announce-close" id="announceClose" aria-label="Dismiss">&times;</button>
+</div>
+
+<!-- Rebrand modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div class="modal-brands">
+      <img src="assets/logos/logo-in3.svg" alt="in3" class="modal-brand-in3">
+      <span class="arrow">&rarr;</span>
+      <span class="brand-lockup"><img src="assets/logos/logo-pbb-icon.svg" alt=""><span>Pay by Bank <em>Credit</em></span></span>
+    </div>
+    <h2>Big news!</h2>
+    <p>in3 has been acquired by TrueLayer, one of Europe's biggest names in smart, secure payments. With this acquisition, in3 becomes part of TrueLayer, and together we're building new possibilities for merchants and consumers across Europe.</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary">For shoppers</button>
+      <button class="btn btn-primary">For merchants</button>
+    </div>
+  </div>
+</div>
+
+<!-- Nav -->
+<header class="nav">
+  <a href="#" class="nav-logo brand-lockup"><img src="assets/logos/logo-pbb-icon.svg" alt=""><span>Pay by Bank <em>Credit</em></span></a>
+  <nav class="nav-links">
+    <a href="#" class="active">For shoppers</a>
+    <a href="#">For merchants</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="btn btn-dark">Log in</button>
+    <button class="lang-switch"><img src="assets/logos/flag-nl.svg" alt="NL"> NDL</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero thread: wraps story + dreaming so the bed card can stay sticky/scroll-driven
+       across all three stops (panel 1, panel 2, dreaming panel) and only unstick once
+       it reaches its resting spot next to the installment schedule. -->
+  <div class="hero-thread" id="heroThread">
+
+    <section class="story" id="story">
+      <!-- Row 1: text left, visual right (hero) -->
+      <div class="story-row">
+        <div class="story-text-col">
+          <div class="story-panel" data-panel="1">
+            <p class="eyebrow">Secured by TrueLayer</p>
+            <h1>Do you dream of<br>a king-size bed?</h1>
+            <a class="link-arrow" href="#panel2-anchor">Pay in 3 installments <span aria-hidden="true">&darr;</span></a>
+          </div>
+        </div>
+        <div class="panel-visual panel1-visual">
+          <div class="panel-stage">
+            <div class="rug rug-purple" id="rug1"></div>
+            <img class="hero-el hero-phone-illu" id="phoneIllu" src="assets/illustrations/phone-illu.svg" alt="">
+            <img class="hero-el hero-pbb-button" id="pbbButton" src="assets/illustrations/pbb-button.svg" alt="">
+          </div>
+        </div>
+      </div>
+
+      <!-- Bed card: the one element that's sticky + scroll-driven, threading through
+           panel 1 -> panel 2 -> the dreaming panel, where it finally settles and scrolls
+           normally with the rest of the page. Placed here (not at the end of the thread)
+           so its mobile fallback (position:static) lands right after panel 1, not way
+           down after the whole dreaming section — its desktop behavior (absolute,
+           positioned relative to .hero-thread) is unaffected by DOM position. -->
+      <div class="bed-card-wrap">
+        <img class="bed-card" id="bedCard" src="assets/illustrations/bed-card.png" alt="King-size bed, €660.00">
+      </div>
+
+      <!-- Row 2: visual left, text right (mockup swaps sides here) -->
+      <div class="story-row story-row-reversed" id="panel2-anchor">
+        <div class="panel-visual panel2-visual">
+          <div class="panel-stage">
+            <div class="rug rug-purple" id="rug2"></div>
+            <img class="hero-el hero-hand" id="handDoodle" src="assets/illustrations/hand-doodle.svg" alt="">
+            <img class="hero-el hero-ui" id="uiIllu" src="assets/illustrations/ui-illu.svg" alt="">
+          </div>
+        </div>
+        <div class="story-text-col">
+          <div class="story-panel" data-panel="2">
+            <h2>But is a large expense<br>inconvenient right now?</h2>
+            <a class="link-arrow" href="#dreaming">Easy installment payments <span aria-hidden="true">&darr;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Don't just keep dreaming -->
+    <section class="dreaming" id="dreaming">
+      <div class="dreaming-inner">
+        <h2>Don't just keep dreaming</h2>
+        <p class="dreaming-sub">Choose Pay by Bank - Credit and spread your payment without extra interest</p>
+        <p class="dreaming-fine">All you have to do now is make your bed!</p>
+
+        <div class="dreaming-panel">
+          <div class="dreaming-bed-space" aria-hidden="true"></div>
+          <ul class="installment-schedule" data-reveal>
+            <li class="schedule-row is-done">
+              <span class="schedule-check"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3 3 7-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="schedule-label">Pay now</span>
+              <span class="schedule-amount">&euro; 220</span>
+            </li>
+            <li class="schedule-row">
+              <span class="schedule-dot"></span>
+              <span class="schedule-label">Pay in 30 days</span>
+              <span class="schedule-amount">&euro; 220</span>
+            </li>
+            <li class="schedule-row">
+              <span class="schedule-dot"></span>
+              <span class="schedule-label">Pay in 60 days</span>
+              <span class="schedule-amount">&euro; 220</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Trustpilot banner -->
+  <section class="trustpilot" data-reveal>
+    <img class="trustpilot-stamp" src="assets/images/trustpilot-stamp.png" alt="">
+    <div class="trustpilot-copy">
+      <div class="trustpilot-rating">&#9733;&#9733;&#9733;&#9733;&#9733; Trustpilot</div>
+      <h3>Our users love it!</h3>
+    </div>
+    <button class="btn btn-outline">Read the reviews</button>
+  </section>
+
+  <!-- Featured stores -->
+  <section class="shopping">
+    <div class="shopping-head">
+      <h3>Shopping with Pay by Bank - Credit</h3>
+      <a class="link-arrow" href="#">View all categories <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="store-grid">
+      <a class="store-card" data-reveal href="#"><img src="assets/logos/store-dekbed.svg" alt="Dekbed discounter"></a>
+      <a class="store-card" data-reveal href="#"><img src="assets/logos/store-beddenleeuw.svg" alt="Beddenleeuw"></a>
+      <a class="store-card" data-reveal href="#"><img src="assets/logos/store-matt.svg" alt="Matt"></a>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="shopping">
+    <div class="shopping-head">
+      <h3>Shopping with Pay by Bank - Credit</h3>
+      <a class="link-arrow" href="#">View all categories <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="category-grid">
+      <a class="category-card" data-reveal href="#"><img src="assets/icons/cat-electronics.png" alt=""><span>Electronics</span></a>
+      <a class="category-card" data-reveal href="#"><img src="assets/icons/cat-home-decor.png" alt=""><span>Home &amp; decor</span></a>
+      <a class="category-card" data-reveal href="#"><img src="assets/icons/cat-vehicles.png" alt=""><span>Vehicles</span></a>
+      <a class="category-card" data-reveal href="#"><img src="assets/icons/cat-garden-diy.png" alt=""><span>Garden &amp; DIY</span></a>
+      <a class="category-card" data-reveal href="#"><img src="assets/icons/cat-fashion-care.png" alt=""><span>Fashion &amp; Care</span></a>
+      <a class="category-card" data-reveal href="#"><img src="assets/icons/cat-child-baby.png" alt=""><span>Child &amp; Baby</span></a>
+      <a class="category-card" data-reveal href="#"><img src="assets/icons/cat-leisure.png" alt=""><span>Leisure</span></a>
+      <a class="category-card" data-reveal href="#"><img src="assets/icons/cat-jewelry.png" alt=""><span>Jewelry</span></a>
+      <a class="category-card" data-reveal href="#"><img src="assets/icons/cat-services.png" alt=""><span>Services</span></a>
+      <a class="category-card" data-reveal href="#"><img src="assets/icons/cat-out-about.png" alt=""><span>Out and about</span></a>
+    </div>
+  </section>
+
+  <!-- Looking for something else -->
+  <section class="explore">
+    <div class="explore-floaters" aria-hidden="true">
+      <img class="floater floater-1" src="assets/images/product-chair.png" alt="">
+      <img class="floater floater-2" src="assets/images/product-camera.png" alt="">
+      <img class="floater floater-3" src="assets/images/product-headphones.png" alt="">
+      <img class="floater floater-4" src="assets/images/product-shoes.png" alt="">
+    </div>
+    <div class="explore-copy">
+      <h3>Looking for something else?</h3>
+      <p>View all stores with Pay by Bank - Credit</p>
+      <input type="text" placeholder="What are you looking for?">
+    </div>
+  </section>
+
+  <!-- All in one app -->
+  <section class="app-cta">
+    <div class="app-cta-text">
+      <p class="eyebrow">All-in-one app</p>
+      <h3>Always have insight<br>into your payments</h3>
+      <div class="store-badges">
+        <a class="store-badge" href="#"><img src="assets/logos/icon-google-play.svg" alt=""><span>Google Play</span></a>
+        <a class="store-badge" href="#"><img src="assets/logos/icon-apple.svg" alt=""><span>App Store</span></a>
+      </div>
+    </div>
+    <div class="app-cta-visual" data-reveal>
+      <img id="ctaPhone" src="assets/images/phone-app.png" alt="Pay by Bank app">
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span class="brand-lockup footer-logo"><img src="assets/logos/logo-pbb-icon-light.svg" alt=""><span>Pay by Bank <em>Credit</em></span></span>
+  <p>&copy; 2026 Pay by Bank - Credit, part of TrueLayer. Test build &mdash; placeholder content.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
